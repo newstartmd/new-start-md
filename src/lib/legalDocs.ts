@@ -27,7 +27,7 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       { h: "How we use it", p: "To respond to your request or partner application, to schedule and follow up on your care or inquiry, and nothing else. We do not sell your information." },
       { h: "Text messages and your mobile number", p: "If you give us your mobile number — on a form, by calling us, or by replying to a message — we may text you about your inquiry or care, such as appointment confirmations, reminders, and follow-up messages. Your mobile phone number and your text-messaging consent are never shared with or sold to any third parties or affiliates for their marketing or promotional purposes. Message and data rates may apply, and you can reply STOP at any time to opt out or HELP for help." },
       { h: "Your care information", p: "Any health information you provide during a visit is handled inside the patient app under its separate Notice of Privacy Practices, not here." },
-      { h: "Contact us", p: "Questions about this policy or your information can be sent to hello@newstartmd.com." },
+      { h: "Contact us", p: "Questions about this policy or your information can be sent to care@newstartmd.com." },
     ],
   },
   terms: {

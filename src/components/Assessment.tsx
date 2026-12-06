@@ -12,6 +12,7 @@ import {
   type Step,
 } from "@/lib/assessment";
 import { startAction, type StartState } from "@/app/start/actions";
+import { SmsConsent } from "@/components/SmsConsent";
 
 const US_STATES = [
   "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC",
@@ -332,6 +333,8 @@ export default function Assessment() {
               </select>
             </div>
           </div>
+
+          <SmsConsent />
 
           {state?.ok === false ? <p className="text-sm text-gold-700">{state.message}</p> : null}
 

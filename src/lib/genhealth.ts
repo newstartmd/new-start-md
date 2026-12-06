@@ -49,6 +49,8 @@ export type PartnerLead = {
   state?: string;
   goal: string;
   note?: string;
+  /** A2P 10DLC: whether the visitor opted in to SMS via the web-form checkbox. */
+  smsConsent?: boolean;
   attribution: Attribution | null;
 };
 

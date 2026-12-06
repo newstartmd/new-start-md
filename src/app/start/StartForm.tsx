@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { startAction, type StartState } from "./actions";
 import { GOAL_OPTIONS } from "@/lib/site";
+import { SmsConsent } from "@/components/SmsConsent";
 
 const field =
   "w-full rounded-lg border border-line-200 bg-white px-4 py-3 text-sm text-navy-950 placeholder:text-slate-500 focus:border-royal-600 focus:outline-none";
@@ -90,6 +91,8 @@ export default function StartForm() {
         </label>
         <textarea id="note" name="note" rows={3} className={`mt-1.5 ${field}`} placeholder="Current meds, questions, timing…" />
       </div>
+
+      <SmsConsent />
 
       {state?.ok === false ? <p className="text-sm text-gold-700">{state.message}</p> : null}
 

@@ -21,7 +21,7 @@ export const SITE = {
   // The patient app / checkout — a separate zone on a separate host, backed by
   // GEN Health. CTAs hand off here and never carry health context in the URL.
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "https://app.newstartmd.com",
-  email: "hello@newstartmd.com",
+  email: brand.supportEmail,
   partnerEmail: "partners@newstartmd.com",
 } as const;
 

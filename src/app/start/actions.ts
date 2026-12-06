@@ -14,6 +14,9 @@ export async function startAction(_prev: StartState, formData: FormData): Promis
   const state = String(formData.get("state") ?? "").trim();
   const goal = String(formData.get("goal") ?? "").trim();
   const note = String(formData.get("note") ?? "").trim();
+  // A2P 10DLC: the opt-in checkbox is user-selectable and not required, so record
+  // exactly what the visitor chose. This is the proof of SMS consent.
+  const smsConsent = formData.get("smsConsent") === "yes";
 
   // Honeypot — bots fill hidden fields; humans don't.
   if (String(formData.get("company") ?? "").length > 0) {
@@ -28,7 +31,7 @@ export async function startAction(_prev: StartState, formData: FormData): Promis
   }
 
   const attribution = await readAttribution();
-  const lead = { name, email, phone, state, goal, note, attribution };
+  const lead = { name, email, phone, state, goal, note, smsConsent, attribution };
 
   // Record first (notification), then attempt the backend handoff. Neither
   // failing loses the lead — the inbox path always records it.
@@ -42,6 +45,7 @@ export async function startAction(_prev: StartState, formData: FormData): Promis
       State: state,
       Goal: goal,
       Note: note,
+      "SMS consent": phone ? (smsConsent ? "Yes — opt-in via web form" : "No") : "n/a (no phone)",
       Partner: attribution?.code,
       Source: attribution?.source,
       Campaign: attribution?.campaign,
