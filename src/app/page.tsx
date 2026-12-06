@@ -4,7 +4,7 @@ import { Container, Section, Eyebrow, Button, Stat, ImageSlot, ProductImageSlot,
 import { BiomarkerRangeBar, TrendSparkline } from "@/components/graphics";
 import { GOALS, productsByGoal, getProduct } from "@/lib/products";
 import { priceFor } from "@/lib/catalogPricing";
-import { CHAPTERS, TIERS, STANDARDS, TESTIMONIALS, COMPARE, HOME_FAQ } from "@/lib/home";
+import { CHAPTERS, TIERS, STANDARDS, COMPARE, HOME_FAQ } from "@/lib/home";
 import { signupUrl } from "@/lib/site";
 import { MEDICAL_DISCLAIMER } from "@/lib/legal";
 
@@ -504,41 +504,9 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* -------------------------------------------------------- Testimonials */}
-      <section className="bg-mist-50">
-        <Container className="py-16 sm:py-24">
-          <Eyebrow>Member stories</Eyebrow>
-          <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">In their words.</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {TESTIMONIALS.map((t, i) => (
-              <figure key={i} className="rounded-xl2 border border-dashed border-line-200 bg-white p-6">
-                <div className="flex gap-1 text-gold-500" aria-hidden>
-                  {Array.from({ length: 5 }).map((_, s) => (
-                    <svg key={s} width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z" />
-                    </svg>
-                  ))}
-                </div>
-                <blockquote className="mt-4 font-display text-xl italic text-navy-950/70">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-4 text-sm text-slate-500">
-                  {t.name}
-                  {t.placeholder ? (
-                    <span className="ml-2 rounded-full border border-line-200 px-2 py-0.5 text-[0.6rem] uppercase tracking-wide">
-                      placeholder
-                    </span>
-                  ) : null}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="mt-6 text-xs text-slate-500">
-            Real, consented member stories with typical-results context replace these before
-            launch. Individual results vary.
-          </p>
-        </Container>
-      </section>
+      {/* Testimonials section intentionally omitted until real, consented member
+          stories (with typical-results context) are available. Do not ship
+          placeholder quotes or star ratings — they read as fabricated reviews. */}
 
       {/* ---------------------------------------------------------- Comparison */}
       <Section>
