@@ -368,7 +368,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               },
               {
                 q: "Important safety information",
-                a: "Placeholder — the full safety information and boxed warnings where applicable are added before launch and reviewed by regulatory counsel. Tell your provider about your full medical history and medications.",
+                a: "These are prescription therapies dispensed only after a licensed U.S. provider reviews your health history and determines they are appropriate for you. They are not right for everyone and can carry serious risks, side effects, and drug interactions that differ by medication. Before starting, tell your provider about your full medical history, all medications and supplements, and any pregnancy or plans to become pregnant. Your provider and the dispensing pharmacy will give you the complete FDA prescribing information — including any boxed warnings — for your specific medication. For a medical emergency, call 911.",
               },
               {
                 q: "Ingredients & formulation",
