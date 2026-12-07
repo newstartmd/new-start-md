@@ -22,6 +22,14 @@ export default function ContactPage() {
             </p>
             <dl className="mt-8 space-y-4 text-sm">
               <div>
+                <dt className="text-slate-500">Call us</dt>
+                <dd>
+                  <a href={`tel:${SITE.phoneTel}`} className="text-slate-500 hover:text-royal-600">
+                    {SITE.phone}
+                  </a>
+                </dd>
+              </div>
+              <div>
                 <dt className="text-slate-500">General</dt>
                 <dd>
                   <a href={`mailto:${SITE.email}`} className="text-slate-500 hover:text-royal-600">
