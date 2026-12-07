@@ -10,7 +10,11 @@ export type StartState = { ok: boolean; message?: string; handoffUrl?: string } 
 export async function startAction(_prev: StartState, formData: FormData): Promise<StartState> {
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
-  const phone = String(formData.get("phone") ?? "").trim();
+  // No phone is collected on this public marketing form. A mobile number — and
+  // the SMS/texting opt-in that goes with it — is captured only inside the VCO
+  // patient-app signup/authorization, where consent is recorded (Michael,
+  // 2026-12-07). Keep it that way so the site never takes a number outside that
+  // authorized opt-in.
   const state = String(formData.get("state") ?? "").trim();
   const goal = String(formData.get("goal") ?? "").trim();
   const note = String(formData.get("note") ?? "").trim();
@@ -28,7 +32,7 @@ export async function startAction(_prev: StartState, formData: FormData): Promis
   }
 
   const attribution = await readAttribution();
-  const lead = { name, email, phone, state, goal, note, attribution };
+  const lead = { name, email, state, goal, note, attribution };
 
   // Record first (notification), then attempt the backend handoff. Neither
   // failing loses the lead — the inbox path always records it.
@@ -38,7 +42,6 @@ export async function startAction(_prev: StartState, formData: FormData): Promis
     fields: {
       Name: name,
       Email: email,
-      Phone: phone,
       State: state,
       Goal: goal,
       Note: note,
