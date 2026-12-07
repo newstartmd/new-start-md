@@ -23,6 +23,15 @@ export const organizationSchema: Record<string, unknown> = {
   url: SITE.url,
   description: SITE.blurb,
   email: SITE.email,
+  telephone: SITE.phoneTel,
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: SITE.phoneTel,
+    email: SITE.email,
+    contactType: "customer service",
+    areaServed: "US",
+    availableLanguage: "en",
+  },
   sameAs: [] as string[],
 };
 

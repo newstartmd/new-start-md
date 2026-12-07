@@ -23,6 +23,12 @@ export const SITE = {
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "https://app.newstartmd.com",
   email: "hello@newstartmd.com",
   partnerEmail: "partners@newstartmd.com",
+  // Business phone (JustCall line used for inbound calls and texting). It must
+  // be publicly displayed — the carrier's A2P 10DLC verbal-consent review
+  // requires a reachable business number on the Contact page, so this is the
+  // single source for the contact page, footer and Organization schema.
+  phone: "(978) 734-4474",
+  phoneTel: "+19787344474",
 } as const;
 
 // Is the patient app / checkout live and accepting signups? Until it is, the

@@ -13,6 +13,12 @@ export default function Footer() {
             <Wordmark />
             <p className="mt-4 max-w-xs text-sm text-slate-500">{SITE.blurb}</p>
             <p className="mt-4 text-sm text-slate-500">
+              Call us:{" "}
+              <a href={`tel:${SITE.phoneTel}`} className="text-slate-500 hover:text-royal-600">
+                {SITE.phone}
+              </a>
+            </p>
+            <p className="mt-2 text-sm text-slate-500">
               Partners:{" "}
               <a href={`mailto:${SITE.partnerEmail}`} className="text-slate-500 hover:text-royal-600">
                 {SITE.partnerEmail}
