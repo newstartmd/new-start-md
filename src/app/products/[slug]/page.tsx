@@ -12,7 +12,7 @@ import {
 } from "@/components/ui";
 import CompoundSystems from "@/components/CompoundSystems";
 import { getCompound } from "@/lib/evidence";
-import { getReviewBySlug } from "@/lib/fullReviews";
+import { getReviewBySlug, reviewOverview } from "@/lib/fullReviews";
 import { BiomarkerRangeBar } from "@/components/graphics";
 import { PRODUCTS, getProduct, getGoal, productsByGoal } from "@/lib/products";
 import { priceFor } from "@/lib/catalogPricing";
@@ -362,13 +362,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             {[
               {
                 q: "Overview",
-                a: product.detail
-                  ? product.detail
-                  : `Full education for ${product.name} is being finalized. Start a visit or message us and a licensed provider will walk you through whether it fits your goal.`,
+                a:
+                  product.detail ??
+                  reviewOverview(product.slug) ??
+                  `Full education for ${product.name} is being finalized. Start a visit or message us and a licensed provider will walk you through whether it fits your goal.`,
               },
               {
                 q: "Important safety information",
-                a: "Placeholder — the full safety information and boxed warnings where applicable are added before launch and reviewed by regulatory counsel. Tell your provider about your full medical history and medications.",
+                a: "These are prescription therapies dispensed only after a licensed U.S. provider reviews your health history and determines they are appropriate for you. They are not right for everyone and can carry serious risks, side effects, and drug interactions that differ by medication. Before starting, tell your provider about your full medical history, all medications and supplements, and any pregnancy or plans to become pregnant. Your provider and the dispensing pharmacy will give you the complete FDA prescribing information — including any boxed warnings — for your specific medication. For a medical emergency, call 911.",
               },
               {
                 q: "Ingredients & formulation",

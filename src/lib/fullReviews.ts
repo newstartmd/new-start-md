@@ -3522,6 +3522,26 @@ export function reviewSlugs() {
   return FULL_REVIEWS.map((r) => r.slug);
 }
 
+/**
+ * A short, approved overview for a compound — the opening "What it is" paragraph
+ * of its full review, used as the product page's Overview so that text comes
+ * from the counsel-reviewed generated source rather than being written (and
+ * risking drift) by hand. Prefers the first section whose heading starts with
+ * "What it" / "What's in" (the definitional one); otherwise the first paragraph
+ * of the first section. Returns null when there is no ported review. Never
+ * fabricated — it is verbatim approved copy.
+ */
+export function reviewOverview(slug: string): string | null {
+  const r = getReviewBySlug(slug);
+  if (!r) return null;
+  const firstParaOf = (section?: ReviewSection): string | null => {
+    const block = section?.blocks.find((b) => b.type === "para");
+    return block && block.type === "para" ? block.text : null;
+  };
+  const definitional = r.sections.find((s) => /^what('s| it)\b/i.test(s.heading));
+  return firstParaOf(definitional) ?? firstParaOf(r.sections[0]);
+}
+
 /** Reviews that have no graded /evidence COMPOUND entry (surfaced as overviews). */
 export function reviewsWithoutCompound(hasCompound: (slug: string) => boolean) {
   return FULL_REVIEWS.filter((r) => !hasCompound(r.slug));
