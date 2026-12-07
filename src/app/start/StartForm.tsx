@@ -55,12 +55,6 @@ export default function StartForm() {
           <input id="email" name="email" type="email" required className={`mt-1.5 ${field}`} placeholder="you@email.com" />
         </div>
         <div>
-          <label className={label} htmlFor="phone">
-            Phone <span className="text-slate-500">(optional)</span>
-          </label>
-          <input id="phone" name="phone" className={`mt-1.5 ${field}`} placeholder="(555) 555-5555" />
-        </div>
-        <div>
           <label className={label} htmlFor="state">
             State
           </label>
