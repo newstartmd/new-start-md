@@ -15,7 +15,7 @@ import { getCompound } from "@/lib/evidence";
 import { getReviewBySlug, reviewOverview } from "@/lib/fullReviews";
 import { BiomarkerRangeBar } from "@/components/graphics";
 import { PRODUCTS, getProduct, getGoal, productsByGoal } from "@/lib/products";
-import { priceFor } from "@/lib/catalogPricing";
+import { priceFor, GLP1_VARIANTS } from "@/lib/catalogPricing";
 import { signupUrl } from "@/lib/site";
 import { MEDICAL_DISCLAIMER } from "@/lib/legal";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
@@ -134,6 +134,27 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <Pill>Licensed U.S. pharmacy</Pill>
               <Pill>Flat $40 shipping</Pill>
             </div>
+
+            {/* GLP-1 line names — same price either formulation; the "Boost"
+                adds B12. The compounded molecule stays visible under the name. */}
+            {GLP1_VARIANTS[product.slug] ? (
+              <div className="mt-6 rounded-xl2 border border-line-200 bg-white p-5">
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500">Available as</p>
+                <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {[GLP1_VARIANTS[product.slug].base, GLP1_VARIANTS[product.slug].boost].map((v) => (
+                    <div key={v.name} className="rounded-md border border-line-200 p-3">
+                      <dt className="text-sm font-semibold text-navy-950">{v.name}</dt>
+                      <dd className="mt-1 text-xs text-slate-500">
+                        Compounded {product.name.toLowerCase()} with {v.additive}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-2 text-xs text-slate-500">
+                  Same price either way. Your clinician helps you choose.
+                </p>
+              </div>
+            ) : null}
 
             {/* Delivery cadence — monthly programs only (GLP-1). The savings is
                 on shipping (flat $40/order), not a product discount. */}

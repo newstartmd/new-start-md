@@ -57,6 +57,25 @@ export const GLP1: Record<string, { from: number; to: number; steps: number[] }>
   tirzepatide: { from: 199, to: 479, steps: [199, 249, 299, 379, 429, 479] },
 };
 
+/** GLP-1 line names — Michael's "Family + Boost" scheme (2026-12-07, Todd's
+ *  11/05 question #1). Each molecule comes in two formulations at the SAME price:
+ *  the base (with glycine) and the "Boost" (with B12). Keyed by product slug.
+ *  The compounded molecule stays visible under the brand name — never imply the
+ *  branded FDA-approved drug. */
+export const GLP1_VARIANTS: Record<
+  string,
+  { base: { name: string; additive: string }; boost: { name: string; additive: string } }
+> = {
+  semaglutide: {
+    base: { name: "Trim", additive: "glycine" },
+    boost: { name: "Trim Boost", additive: "B12" },
+  },
+  tirzepatide: {
+    base: { name: "Shift", additive: "glycine" },
+    boost: { name: "Shift Boost", additive: "B12" },
+  },
+};
+
 /** TRT kits and enclomiphene — now LIVE from Vios (11.05.2026 sheet). Priced per
  *  month. TRT is a program with two monthly kits; enclomiphene is its own line. */
 export const PROGRAM_MONTHLY: Record<string, { from: number; to?: number; label: string }> = {
@@ -71,10 +90,13 @@ export const PROGRAM_MONTHLY: Record<string, { from: number; to?: number; label:
   },
 };
 
-/** Not carried on the site yet (no live price). */
+/** Listed but with no live price yet — shown as "Coming soon." */
 export const ON_HOLD: Record<string, string> = {
-  // Connect (oxytocin / PT-141 / tadalafil dissolving tablet) is NOT carried —
-  // price and pack size are TBD (Michael, 2026-11-09). Do not list it until set.
+  // Connect (oxytocin / PT-141 / tadalafil dissolving tablet, from Vios) is listed
+  // on NewStartMD only, as Coming soon: its price and pack size are still TBD from
+  // Todd (Michael, 2026-12-07 — "put coming soon to one we don't have pricing for").
+  // Off FitClinicMD entirely. Fill in a price here once Todd sends it.
+  connect: "Coming soon — pricing is being finalized. Join the waitlist and we'll let you know.",
 };
 
 export type PriceDisplay =
@@ -120,7 +142,7 @@ export function priceFor(slug: string): PriceDisplay {
     };
   }
   if (ON_HOLD[slug]) {
-    return { kind: "hold", short: "Joining soon", label: ON_HOLD[slug] };
+    return { kind: "hold", short: "Coming soon", label: ON_HOLD[slug] };
   }
   return { kind: "none", short: "Set with your provider", label: "Your plan and price are set with your provider." };
 }

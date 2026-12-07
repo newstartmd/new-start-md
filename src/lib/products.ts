@@ -71,6 +71,10 @@ export const PRODUCTS: Product[] = [
   { slug: "enclomiphene", name: "Enclomiphene", goal: "hormone", usedFor: "Oral support for the body's own testosterone production." },
   { slug: "pt-141", name: "PT-141", aka: ["Bremelanotide"], goal: "hormone", usedFor: "Libido and sexual-health support." },
   { slug: "kisspeptin", name: "Kisspeptin", goal: "hormone", usedFor: "Reproductive-hormone support." },
+  // Connect — oxytocin / PT-141 / tadalafil dissolving tablet (Vios). NewStartMD
+  // ONLY (off FitClinicMD). Listed as "Coming soon": price/pack still TBD from
+  // Todd (Michael, 2026-12-07). No price is set in catalogPricing until Todd sends one.
+  { slug: "connect", name: "Connect", aka: ["Oxytocin / PT-141 / Tadalafil"], goal: "hormone", usedFor: "Intimacy and sexual-health support (dissolving tablet)." },
 
   // Recovery & performance
   { slug: "bpc-157", name: "BPC-157", goal: "recovery", usedFor: "Soft-tissue and gut recovery support." },
@@ -98,10 +102,11 @@ export type Blend = {
   image?: string;
 };
 
-// Blends — the 11.05.2026 NewStartMD tab: nine blends, no Connect. Glow is out;
-// Recover (BPC-157 / KPV / TB-500, $279) is the new step up from Repair. Connect
-// is not carried (price/pack TBD). CJC-1295 and Ipamorelin appear only here as
-// blend components, never as standalone products.
+// Blends — the 11.05.2026 NewStartMD tab: nine blends. Glow is out; Recover
+// (BPC-157 / KPV / TB-500, $279) is the new step up from Repair. Connect is not a
+// blend — it is a men's-health dissolving tablet, carried as a "Coming soon"
+// product (see PRODUCTS above), not listed here. CJC-1295 and Ipamorelin appear
+// only here as blend components, never as standalone products.
 export const BLENDS: Blend[] = [
   { slug: "repair", name: "Repair", goal: "recovery", components: ["BPC-157", "TB-500"], usedFor: "Combined soft-tissue recovery support." },
   { slug: "recover", name: "Recover", goal: "recovery", components: ["BPC-157", "KPV", "TB-500"], usedFor: "BPC-157 and TB-500, the peptides in Repair, plus KPV for added inflammation support. The next step up from Repair." },
