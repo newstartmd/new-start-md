@@ -44,6 +44,24 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
       { h: "Text messages", p: "By giving New Start MD your mobile number, you agree that we may contact you by text message about your inquiry or care — for example appointment confirmations, reminders, and follow-up messages. Message frequency varies. Message and data rates may apply. You can reply STOP to any message to unsubscribe, or HELP for help. Opting out of texts does not affect your ability to receive care through other channels. Carriers are not liable for delayed or undelivered messages. See our Privacy Policy for how we handle your mobile information." },
     ],
   },
+  sms: {
+    slug: "sms",
+    title: "Text Messaging Program",
+    updated: "December 8, 2026",
+    draft: false,
+    intro:
+      "This page describes New Start MD's text messaging (SMS) program — what messages we send, how you opt in, and how to stop them at any time. Messages are sent from (978) 734-4474.",
+    sections: [
+      { h: "The program", p: "New Start MD sends account- and care-related text messages — for example appointment confirmations, scheduling and reminders, and follow-up messages about your inquiry or your care. This is not a marketing or promotional texting program." },
+      { h: "How you opt in", p: "You opt in by giving us your mobile number and agreeing to receive texts — when you provide it during a call with us, when you begin a visit or intake in the patient app, or by texting us first. We only message people who have given us their number and agreed; we never add a number on our own." },
+      { h: "Message frequency", p: "Message frequency varies and depends on your interaction with us — for example confirming and reminding you about a scheduled visit, or following up on a request. There is no fixed number of messages." },
+      { h: "Cost", p: "Message and data rates may apply, depending on your mobile plan and carrier. New Start MD does not charge you for the messages themselves." },
+      { h: "How to opt out", p: "You can reply STOP to any message at any time to unsubscribe. After you reply STOP we send one confirmation and will not text you again unless you opt back in. Opting out of texts does not affect your ability to receive care through other channels." },
+      { h: "Help", p: "Reply HELP to any message for help, or contact us at hello@newstartmd.com or (978) 734-4474." },
+      { h: "Your mobile information", p: "Your mobile phone number and your text-messaging consent are never shared with or sold to any third parties or affiliates for their marketing or promotional purposes. See our Privacy Policy for how we handle your information." },
+      { h: "Carriers", p: "Carriers are not liable for delayed or undelivered messages. Supported carriers may change without notice." },
+    ],
+  },
   "telehealth-consent": {
     slug: "telehealth-consent",
     title: "Telehealth Consent",
