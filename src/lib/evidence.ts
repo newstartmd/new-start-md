@@ -72,11 +72,12 @@ export const COMPOUNDS: Compound[] = [
     },
     evidence: [
       { summary: "Large randomized trial program showing substantial, sustained weight loss on semaglutide 2.4 mg weekly versus placebo.", type: "RCT", pmid: "33567185" },
+      { summary: "FDA class-wide labeling change (Nov 2026) adding a NAION (non-arteritic anterior ischemic optic neuropathy) warning to all GLP-1 receptor agonists.", type: "regulatory", href: "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential" },
     ],
     studiedDoses: "Reported in trials and FDA labels only (e.g., the approved weight-management titration). Not guidance — your clinician sets any dose.",
-    safety: "Gastrointestinal effects (nausea, vomiting) are common early. The GLP-1 class carries a boxed warning for thyroid C-cell tumors seen in rodents; discuss personal and family history with your clinician.",
+    safety: "Gastrointestinal effects (nausea, vomiting) are common early. The GLP-1 class carries a boxed warning for thyroid C-cell tumors seen in rodents; discuss personal and family history with your clinician. In November 2026 the FDA required a class-wide label update adding a warning about NAION — a rare eye condition (non-arteritic anterior ischemic optic neuropathy) — for GLP-1 receptor agonists.",
     mayBeOffered: true,
-    updated: "2026-10-20",
+    updated: "2026-12-07",
   },
   {
     slug: "bpc-157",
@@ -89,17 +90,18 @@ export const COMPOUNDS: Compound[] = [
     mechanism: "Proposed nitric-oxide / VEGF / growth-factor effects; the supporting data are overwhelmingly from rodent models.",
     regulatory: {
       fda: "Not approved.",
-      compounding: "Removed from the 503A Category 2 list (~Apr 22 2026) after nominations were withdrawn; the PCAC voted (Jul 2026) to recommend 503A bulks-list inclusion, but no rulemaking has followed, so it is not lawfully compoundable.",
+      compounding: "Removed from the 503A Category 2 list (~Apr 22 2026) after nominations were withdrawn; the PCAC voted (Jul 2026) to recommend 503A bulks-list inclusion. In October 2026, HHS announced an interim enforcement-discretion policy for 503A compounding of BPC-157 (one of six peptides named; Federal Register, Oct 30 2026). This is not FDA approval and does not add it to the 503A bulks list — a patient-specific prescription is still required, and the policy is interim pending FDA rulemaking.",
       wada: "WADA 2026 Prohibited List — S0 (non-approved substances).",
       dea: "Not controlled.",
     },
     evidence: [
       { summary: "Systematic review: human evidence is limited to small, low-quality reports; the literature is dominated by preclinical (animal) work.", type: "review", pmid: "40756949" },
       { summary: "Narrative review of musculoskeletal healing and the compound's regulatory and safety controversies.", type: "review", pmid: "40789979" },
+      { summary: "HHS interim enforcement-discretion policy (Oct 2026) for 503A compounding of six peptides, including BPC-157 — not FDA approval and not 503A bulks-list inclusion.", type: "regulatory", href: "https://www.federalregister.gov/documents/2026/10/30/2026-22192" },
     ],
     studiedDoses: "No validated human dosing exists.",
     safety: "Unknown in humans; the FDA has cited immunogenicity and impurity concerns. Banned in sport (WADA S0).",
-    updated: "2026-10-20",
+    updated: "2026-12-07",
   },
   {
     slug: "ghk-cu",
@@ -162,11 +164,12 @@ export const COMPOUNDS: Compound[] = [
     evidence: [
       { summary: "In 2,539 adults with obesity, once-weekly tirzepatide produced mean weight loss up to ~21% at 72 weeks versus placebo.", type: "RCT", pmid: "35658024" },
       { summary: "In 1,879 people with type 2 diabetes, tirzepatide lowered HbA1c and body weight significantly more than semaglutide over 40 weeks.", type: "RCT", pmid: "34170647" },
+      { summary: "FDA class-wide labeling change (Nov 2026) adding a NAION (non-arteritic anterior ischemic optic neuropathy) warning to all GLP-1 receptor agonists.", type: "regulatory", href: "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential" },
     ],
     studiedDoses: "Reported in trials and FDA labels only (2.5–15 mg weekly titration). Not guidance — your clinician sets any dose.",
-    safety: "Gastrointestinal effects are common early. The class carries a boxed warning for thyroid C-cell tumors seen in rodents; discuss personal and family history with your clinician.",
+    safety: "Gastrointestinal effects are common early. The class carries a boxed warning for thyroid C-cell tumors seen in rodents; discuss personal and family history with your clinician. In November 2026 the FDA required a class-wide label update adding a warning about NAION — a rare eye condition (non-arteritic anterior ischemic optic neuropathy) — for GLP-1 receptor agonists.",
     mayBeOffered: true,
-    updated: "2026-10-27",
+    updated: "2026-12-07",
   },
   {
     slug: "testosterone",
@@ -211,9 +214,9 @@ export const COMPOUNDS: Compound[] = [
       { summary: "A 52-week open-label extension found continued symptom improvement and no new safety signals in HSDD.", type: "RCT", pmid: "31599847" },
     ],
     studiedDoses: "The approved product is a fixed as-needed subcutaneous dose. Not guidance.",
-    safety: "Nausea and transient blood-pressure increases are common; not for people with uncontrolled hypertension or cardiovascular disease.",
+    safety: "Nausea and transient blood-pressure increases are common; not for people with uncontrolled hypertension or cardiovascular disease. In late 2026 the FDA updated the Vyleesi label with new lactation (breastfeeding) data.",
     mayBeOffered: true,
-    updated: "2026-10-27",
+    updated: "2026-12-07",
   },
   {
     slug: "tesamorelin",
@@ -340,15 +343,17 @@ export const COMPOUNDS: Compound[] = [
     mechanism: "Proposed actin-regulating / cell-migration effects; supporting data are preclinical.",
     regulatory: {
       fda: "Not approved.",
+      compounding: "In October 2026, HHS announced an interim enforcement-discretion policy for 503A compounding of TB-500 (one of six peptides named; Federal Register, Oct 30 2026). This is not FDA approval and does not add it to the 503A bulks list — a patient-specific prescription is still required, and the policy is interim pending FDA rulemaking.",
       wada: "WADA Prohibited List — S2 (growth factors affecting tissue repair).",
       dea: "Not controlled.",
     },
     evidence: [
       { summary: "A review of thymosin β-4 summarizes its biology and early trials (eye injury, wounds, cardiac repair); most supporting evidence is preclinical, and human data are for the full-length peptide, not TB-500.", type: "review", pmid: "26096726" },
+      { summary: "HHS interim enforcement-discretion policy (Oct 2026) for 503A compounding of six peptides, including TB-500 — not FDA approval and not 503A bulks-list inclusion.", type: "regulatory", href: "https://www.federalregister.gov/documents/2026/10/30/2026-22192" },
     ],
     studiedDoses: "No validated human dosing exists for TB-500.",
     safety: "Human safety is unknown; banned in sport (WADA S2). Claims rest on animal/lab work.",
-    updated: "2026-10-27",
+    updated: "2026-12-07",
   },
   {
     slug: "ll-37",
@@ -404,14 +409,16 @@ export const COMPOUNDS: Compound[] = [
     mechanism: "A mitochondrial-derived peptide that regulates metabolism via AMPK in preclinical models.",
     regulatory: {
       fda: "Not approved.",
+      compounding: "In October 2026, HHS announced an interim enforcement-discretion policy for 503A compounding of MOTS-c (one of six peptides named; Federal Register, Oct 30 2026). This is not FDA approval and does not add it to the 503A bulks list — a patient-specific prescription is still required, and the policy is interim pending FDA rulemaking.",
       dea: "Not controlled.",
     },
     evidence: [
       { summary: "A review describes MOTS-c as a mitochondrial-derived peptide regulating muscle and fat metabolism via AMPK; the evidence is preclinical (cell and rodent models).", type: "review", pmid: "27216708" },
+      { summary: "HHS interim enforcement-discretion policy (Oct 2026) for 503A compounding of six peptides, including MOTS-c — not FDA approval and not 503A bulks-list inclusion.", type: "regulatory", href: "https://www.federalregister.gov/documents/2026/10/30/2026-22192" },
     ],
     studiedDoses: "No validated human dosing exists.",
     safety: "Human safety and efficacy are unknown; therapeutic claims come from preclinical work.",
-    updated: "2026-10-27",
+    updated: "2026-12-07",
   },
   {
     slug: "igf-1-lr3",
@@ -446,15 +453,17 @@ export const COMPOUNDS: Compound[] = [
     mechanism: "Proposed telomerase and pineal/circadian effects; data are preclinical and low-quality.",
     regulatory: {
       fda: "Not approved.",
+      compounding: "In October 2026, HHS announced an interim enforcement-discretion policy for 503A compounding of epitalon (one of six peptides named; Federal Register, Oct 30 2026). This is not FDA approval and does not add it to the 503A bulks list — a patient-specific prescription is still required, and the policy is interim pending FDA rulemaking. (FDA's own review noted no human clinical studies supporting the anti-aging use.)",
       dea: "Not controlled.",
     },
     evidence: [
       { summary: "A 2025 review summarizes epitalon's proposed telomerase/pineal effects and notes the evidence base is largely preclinical and of limited quality.", type: "review", pmid: "40141333" },
       { summary: "An older review reports geroprotective effects of the related pineal extract epithalamin in humans, but it is dated and from the originating research group.", type: "review", pmid: "12374906" },
+      { summary: "HHS interim enforcement-discretion policy (Oct 2026) for 503A compounding of six peptides, including epitalon — not FDA approval and not 503A bulks-list inclusion.", type: "regulatory", href: "https://www.federalregister.gov/documents/2026/10/30/2026-22192" },
     ],
     studiedDoses: "No rigorous human dosing is established.",
     safety: "Human safety and efficacy are poorly established; claims rest on small, older, single-group studies.",
-    updated: "2026-10-27",
+    updated: "2026-12-07",
   },
   {
     slug: "kisspeptin",
