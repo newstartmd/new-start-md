@@ -36,6 +36,111 @@ export type Article = {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "how-peptides-actually-work",
+    title: "How peptides actually work",
+    summary:
+      "Start here. What a peptide does, why the same compound produces different results in different people, and how to get from a goal to the right group of compounds — before you commit to the longer read.",
+    topic: "Start here",
+    updated: "2026-12-08",
+    readMinutes: 10,
+    status: "PUBLISHED",
+    body: [
+      {
+        type: "p",
+        text: "Almost everyone opens with “what peptide should I take?” It is the wrong first move, and it is not your fault for asking it. Nearly everything written about peptides is either buried in research nobody reads, or posted by someone who makes money the second you click buy. So the field gets organized by compound — a list of molecules with claims attached — when what a person actually has is a problem they want solved.",
+      },
+      {
+        type: "p",
+        text: "This page runs the other way around. Four short steps: what a peptide is, what determines whether it works, how to name your goal, and which group of compounds that goal points at.",
+      },
+      { type: "h2", text: "Step one: a peptide is a signal" },
+      {
+        type: "p",
+        text: "A peptide is a short chain of amino acids — the same building blocks proteins are made of, just far fewer of them. Most of the ones used in therapy are fragments of things your body already makes. What they have in common is a job: they carry an instruction. A peptide reaches a cell and delivers a message — build collagen here, release this hormone, calm this inflammation. It is a message, not an effect.",
+      },
+      {
+        type: "p",
+        text: "Think of your organs and tissues as hardware, and peptides as software. A peptide can tell a cell to build collagen or burn fat or calm inflammation — but whether the cell does it depends on the state of the cell. Send the same signal to two people and you can get two different results. That one idea explains most of why individual results vary.",
+      },
+      {
+        type: "callout",
+        text: "Some peptides are among the most-studied medicines in the world — insulin is a peptide, and so are the GLP-1 medications used in weight management. Others have been studied mostly in the laboratory and not tested in people at any scale. What varies enormously from one compound to the next is how much is actually known about it, which is what the individual library and evidence pages are for.",
+      },
+      { type: "h2", text: "Step two: work out which level you’re starting at" },
+      {
+        type: "p",
+        text: "If a signal only lands when the cell can act on it, the obvious question is what determines that. Two things, mostly. Energy: every repair process your body runs costs energy, produced by your mitochondria; when that production is low, instructions arrive with nothing to carry them out. Inflammation: cells receive signals through surface receptors, and sustained inflammation degrades how well those receptors work — the message gets delivered to an address where nobody answers.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Energy first — restoring the cell’s capacity to act. This is where the mitochondrial compounds are studied (SS-31, MOTS-c, NAD+).",
+          "Signal second — directing that capacity at something specific: repair, appetite, sleep, focus.",
+          "Optimization third — fine-tuning, once the first two are producing what you want.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Each level is a real starting place with its own compounds behind it. What tends not to work is jumping to fine-tuning when the underlying capacity isn’t there — that is usually the story behind “I tried peptides and nothing happened.”",
+      },
+      { type: "h2", text: "Step three: name your goal, not a compound" },
+      {
+        type: "p",
+        text: "The field gets small and simple fast once you have a goal. Find the one that sounds like you:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Injury or inflammation that won’t quit",
+          "Energy and recovery that are shot",
+          "Repair, resilience, feeling like yourself again",
+          "Fat loss without wrecking your metabolism",
+          "Focus, calm, or sleep",
+        ],
+      },
+      { type: "h2", text: "Step four: match the goal to the group" },
+      {
+        type: "p",
+        text: "Injury & inflammation — BPC-157, TB-500, KPV, GHK-Cu. Peptide fragments studied for tissue-repair and anti-inflammatory signaling: improving blood flow into damaged tissue, organizing collagen, and calming the inflammatory alarm.",
+      },
+      {
+        type: "p",
+        text: "Energy & fatigue — SS-31, MOTS-c, NAD+. These act on the mitochondria themselves, supporting the cell’s own energy production. This group works upstream of everything else: if cells can’t produce power, no other signal has much to act on.",
+      },
+      {
+        type: "p",
+        text: "Recovery — Sermorelin, Ipamorelin, CJC-1295, Tesamorelin, IGF-1 LR3. Most work along the growth-hormone axis by prompting your own pituitary to release more of what it already makes, on your body’s own rhythm, rather than delivering growth hormone directly. Not appropriate in the setting of active or recent cancer.",
+      },
+      {
+        type: "p",
+        text: "Fat loss — Semaglutide, Tirzepatide, Tesamorelin, AOD-9604, 5-Amino-1MQ, MOTS-c. These quiet appetite signaling in the brain more than they act on the gut alone. The catch worth knowing is muscle: losing weight quickly on the more potent compounds strips lean mass along with fat unless it is actively defended with protein and resistance training. This is also the best-studied group here, with large human trials behind the approved compounds.",
+      },
+      {
+        type: "p",
+        text: "Sleep — DSIP, Epitalon, Sermorelin. Studied for circadian rhythm and deep sleep by acting on the pineal gland and pituitary. Focus & calm — Semax, Selank. Studied for the brain’s response to cortisol and stress. Immune defense — Thymosin Alpha-1, KPV, LL-37, studied to help the immune system respond more precisely rather than more aggressively.",
+      },
+      {
+        type: "callout",
+        text: "This is education, not a recommendation or a prescription. Many of the compounds named above are prepared by compounding pharmacies and are not FDA-approved; what a licensed provider can actually prescribe for you is a clinical decision made with your history and labs. Individual results vary.",
+      },
+      {
+        type: "p",
+        text: "From here, two good next steps: browse the compounds grouped by the body system they act in, or go straight to the graded evidence and read the primary sources yourself.",
+        links: [
+          { text: "the peptide library", href: "/peptides" },
+          { text: "graded evidence", href: "/evidence" },
+        ],
+      },
+    ],
+    sources: [
+      {
+        title: "Peptide therapeutics: current status and future directions",
+        publisher: "Drug Discovery Today (open access)",
+        href: "https://www.sciencedirect.com/science/article/pii/S1359644614004759",
+      },
+    ],
+  },
+  {
     slug: "storing-your-peptide-medication",
     title: "How to store and handle your peptide medication",
     summary:
