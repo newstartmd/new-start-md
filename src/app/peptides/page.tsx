@@ -48,8 +48,8 @@ function StatusChip({ status }: { status: CategoryPeptide["status"] }) {
 }
 
 function PeptideCard({ p }: { p: CategoryPeptide }) {
-  return (
-    <div className="rounded-xl2 border border-line-200 bg-white p-5 shadow-xs">
+  const inner = (
+    <>
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-lg font-semibold text-navy-950">{p.name}</h3>
@@ -60,6 +60,28 @@ function PeptideCard({ p }: { p: CategoryPeptide }) {
         <StatusChip status={p.status} />
       </div>
       <p className="mt-3 text-sm text-slate-500">{p.use}</p>
+      {p.evidence ? (
+        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-royal-600 transition group-hover:gap-2">
+          Read the evidence <span aria-hidden>→</span>
+        </span>
+      ) : null}
+    </>
+  );
+
+  if (p.evidence) {
+    return (
+      <Link
+        href={`/evidence/${p.evidence}`}
+        className="group flex flex-col rounded-xl2 border border-line-200 bg-white p-5 shadow-xs transition hover:border-royal-600 hover:shadow-card"
+      >
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <div className="flex flex-col rounded-xl2 border border-line-200 bg-white p-5 shadow-xs">
+      {inner}
     </div>
   );
 }
