@@ -20,7 +20,15 @@ export const metadata: Metadata = {
   },
 };
 
-type ArticleGroup = { heading: string; blurb: ReactNode; slugs: readonly string[] };
+type ArticleGroup = {
+  heading: string;
+  blurb: ReactNode;
+  slugs: readonly string[];
+  /** Anchor id, so other pages can link straight to the group. */
+  id?: string;
+  /** Render as a numbered, read-in-order track with a running time. */
+  ordered?: boolean;
+};
 
 const GROUPS: ArticleGroup[] = [
   {
@@ -35,11 +43,39 @@ const GROUPS: ArticleGroup[] = [
     slugs: ["how-peptides-actually-work"],
   },
   {
+    heading: "Peptide foundational knowledge",
+    id: "foundations",
+    ordered: true,
+    blurb: (
+      <>
+        The ground to stand on before you talk to anyone. Ten short pieces, read in order &mdash;
+        what a peptide is, why it&apos;s injected, who makes your medication, what &ldquo;FDA
+        approved&rdquo; actually means, and what treatment really involves. For the full field,
+        browse the{" "}
+        <Link href="/peptides" className="font-semibold text-royal-600 hover:text-royal-700">
+          peptide library
+        </Link>
+        .
+      </>
+    ),
+    slugs: [
+      "hormones-signals-peptides",
+      "why-peptides-are-given-by-injection",
+      "compounded-medication-explained",
+      "how-the-fda-sees-peptide-medicines",
+      "how-to-read-peptide-evidence",
+      "peptides-vs-research-chemicals",
+      "what-a-telehealth-visit-involves",
+      "why-your-labs-matter",
+      "storing-your-peptide-medication",
+      "why-results-vary",
+    ],
+  },
+  {
     heading: "Compare & decide",
     blurb: (
       <>
-        The guides most sites don&apos;t write: honest head-to-head comparisons, and how to judge
-        the evidence on any peptide yourself. Start from the{" "}
+        The guides most sites don&apos;t write: honest head-to-head comparisons. Start from the{" "}
         <Link href="/evidence" className="font-semibold text-royal-600 hover:text-royal-700">
           graded evidence
         </Link>{" "}
@@ -50,7 +86,6 @@ const GROUPS: ArticleGroup[] = [
       "semaglutide-vs-tirzepatide",
       "growth-hormone-peptides-compared",
       "bpc-157-vs-tb-500",
-      "how-to-read-peptide-evidence",
     ],
   },
   {
@@ -68,34 +103,14 @@ const GROUPS: ArticleGroup[] = [
         behind each one.
       </>
     ),
-    slugs: ["understanding-obesity", "type-2-diabetes-basics", "how-glp-1-medicines-work", "why-results-vary"],
+    slugs: ["understanding-obesity", "type-2-diabetes-basics", "how-glp-1-medicines-work"],
   },
   {
-    heading: "Understand peptide therapy & the evidence",
+    heading: "More on peptides, GLP-1 & care",
     blurb: (
       <>
-        How peptides, hormones, compounded medication and FDA oversight fit together. For the full
-        field, browse the{" "}
-        <Link href="/peptides" className="font-semibold text-royal-600 hover:text-royal-700">
-          peptide library
-        </Link>
-        .
-      </>
-    ),
-    slugs: [
-      "compounded-medication-explained",
-      "peptides-and-hormone-therapy",
-      "mitochondrial-peptides-explained",
-      "how-the-fda-sees-peptide-medicines",
-      "why-peptides-are-given-by-injection",
-      "hormones-signals-peptides",
-    ],
-  },
-  {
-    heading: "Prepare for a clinician-guided conversation",
-    blurb: (
-      <>
-        What a telehealth visit and lab review involve, and how to handle medication safely. See{" "}
+        How peptides, hormones and compounded medication fit together, and how GLP-1 supply and
+        safe dosing actually work. See{" "}
         <Link href="/how-it-works" className="font-semibold text-royal-600 hover:text-royal-700">
           how care works
         </Link>
@@ -103,12 +118,10 @@ const GROUPS: ArticleGroup[] = [
       </>
     ),
     slugs: [
-      "what-a-telehealth-visit-involves",
-      "why-your-labs-matter",
-      "storing-your-peptide-medication",
+      "peptides-and-hormone-therapy",
+      "mitochondrial-peptides-explained",
       "glp-1-dosing-safety",
       "glp-1-shortage-and-compounding",
-      "peptides-vs-research-chemicals",
     ],
   },
 ];
@@ -145,18 +158,28 @@ export default function LearnIndex() {
               .map((slug) => articles.find((a) => a.slug === slug))
               .filter((a): a is NonNullable<typeof a> => Boolean(a));
             if (items.length === 0) return null;
+            const totalMinutes = group.ordered
+              ? items.reduce((sum, a) => sum + (a.readMinutes ?? 0), 0)
+              : 0;
             return (
-              <section key={group.heading}>
+              <section key={group.heading} id={group.id} className={group.id ? "scroll-mt-24" : undefined}>
                 <h2 className="text-2xl font-semibold text-navy-950 sm:text-3xl">{group.heading}</h2>
+                {group.ordered && (
+                  <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-royal-600">
+                    Read in order · ~{totalMinutes} min
+                  </p>
+                )}
                 <p className="mt-3 max-w-3xl text-slate-500">{group.blurb}</p>
                 <div className="mt-6 grid gap-5 md:grid-cols-2">
-                  {items.map((a) => (
+                  {items.map((a, i) => (
                     <Link
                       key={a.slug}
                       href={`/learn/${a.slug}`}
                       className="group flex flex-col rounded-xl2 border border-line-200 bg-white p-6 transition hover:border-royal-600 hover:shadow-card"
                     >
-                      <p className="font-mono text-xs uppercase tracking-[0.16em] text-royal-600">{a.topic}</p>
+                      <p className="font-mono text-xs uppercase tracking-[0.16em] text-royal-600">
+                        {group.ordered ? `${String(i + 1).padStart(2, "0")} · ${a.topic}` : a.topic}
+                      </p>
                       <h3 className="mt-2 text-xl font-semibold text-navy-950">{a.title}</h3>
                       <p className="mt-2 text-sm text-slate-500">{a.summary}</p>
                       <p className="mt-4 flex items-center gap-1.5 text-sm text-slate-500">

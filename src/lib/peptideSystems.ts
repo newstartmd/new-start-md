@@ -15,6 +15,19 @@ export const STATUS_LABEL: Record<PeptideStatus, string> = {
   research: "Early research",
 };
 
+// Status → chip colors. Kept inline (not Tailwind classes) so the four states
+// read as one consistent legend wherever they appear — the body-system map and
+// the "explained plainly" category library both import this — and so the
+// meaning is carried by the data, not by a class name a future edit might drift.
+export const STATUS_CHIP: Record<PeptideStatus, { bg: string; fg: string }> = {
+  ok: { bg: "#e4f3ec", fg: "#12805c" },
+  compound: { bg: "#e6effc", fg: "#1a43b4" },
+  trial: { bg: "#faf1dc", fg: "#8a6716" },
+  research: { bg: "#eef2f8", fg: "#536279" },
+};
+
+export const STATUS_ORDER: PeptideStatus[] = ["ok", "compound", "trial", "research"];
+
 export type SystemPeptide = {
   name: string;
   aka?: string;

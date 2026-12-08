@@ -6,6 +6,8 @@ import {
   SYSTEMS,
   SYSTEM_ORDER,
   STATUS_LABEL,
+  STATUS_CHIP,
+  STATUS_ORDER,
   type SystemKey,
   type PeptideStatus,
 } from "@/lib/peptideSystems";
@@ -21,18 +23,6 @@ function evidenceFor(name: string): Compound | undefined {
     return n === t || n.startsWith(t) || t.startsWith(n);
   });
 }
-
-// Status → chip colors. Kept inline (not Tailwind classes) so the four states
-// read as one consistent legend wherever they appear, and so the meaning is
-// carried by the data, not by a class name a future edit might drift.
-const STATUS_CHIP: Record<PeptideStatus, { bg: string; fg: string }> = {
-  ok: { bg: "#e4f3ec", fg: "#12805c" },
-  compound: { bg: "#e6effc", fg: "#1a43b4" },
-  trial: { bg: "#faf1dc", fg: "#8a6716" },
-  research: { bg: "#eef2f8", fg: "#536279" },
-};
-
-const STATUS_ORDER: PeptideStatus[] = ["ok", "compound", "trial", "research"];
 
 function StatusChip({ status }: { status: PeptideStatus }) {
   const c = STATUS_CHIP[status];
