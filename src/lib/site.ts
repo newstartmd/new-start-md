@@ -109,6 +109,7 @@ export const FOOTER_NAV = [
     links: [
       { href: "/legal/privacy", label: "Privacy" },
       { href: "/legal/terms", label: "Terms" },
+      { href: "/legal/sms", label: "Text messaging" },
       { href: "/legal/telehealth-consent", label: "Telehealth Consent" },
     ],
   },
