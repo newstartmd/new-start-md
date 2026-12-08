@@ -24,6 +24,17 @@ type ArticleGroup = { heading: string; blurb: ReactNode; slugs: readonly string[
 
 const GROUPS: ArticleGroup[] = [
   {
+    heading: "Start here",
+    blurb: (
+      <>
+        New to peptides? Read this first. It explains what a peptide actually does, why the same
+        compound works differently in different people, and how to get from a goal to the right
+        group of compounds &mdash; before any of the deeper reads.
+      </>
+    ),
+    slugs: ["how-peptides-actually-work"],
+  },
+  {
     heading: "Compare & decide",
     blurb: (
       <>

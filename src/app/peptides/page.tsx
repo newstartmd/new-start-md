@@ -44,6 +44,16 @@ export default function PeptidesPage() {
               </Link>
               .
             </p>
+            <p className="mt-4 max-w-xl text-sm text-slate-500">
+              New to this?{" "}
+              <Link
+                href="/learn/how-peptides-actually-work"
+                className="font-semibold text-royal-600 hover:text-royal-700"
+              >
+                Start with how peptides actually work
+              </Link>{" "}
+              — what a peptide does, and how to get from a goal to the right group of compounds.
+            </p>
           </div>
         </Container>
       </div>
