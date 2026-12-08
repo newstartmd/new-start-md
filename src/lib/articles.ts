@@ -1018,31 +1018,12 @@ export const ARTICLES: Article[] = [
 // licensed clinician actually reviewed this content. It must be TRUE: a provider
 // on the clinical team must review the articles before this site is made public.
 // (The site is non-indexed pre-launch, so there is runway to complete that pass.)
-// Two shapes are supported: a named clinician (strongest for trust/SEO) or a
-// team attribution. Set to null to render no byline and assert no reviewer.
-export type MedicalReview =
-  | { kind: "team"; name: string }
-  | {
-      kind: "person";
-      name: string;
-      /** Post-nominal credentials, e.g. "MD", "DO", "NP", "PA-C". */
-      credentials: string;
-      /** Optional role/title, e.g. "Medical Director". */
-      title?: string;
-      /** ISO date the content was last medically reviewed. */
-      reviewedOn?: string;
-    };
-
-// No medical-reviewer byline on New Start yet. Leaving this null means the pages
-// make no "medically reviewed by" claim and emit no reviewedBy schema — set a
-// real named reviewer (or a team attribution Michael approves) before asserting one.
-export const MEDICAL_REVIEW: MedicalReview | null = null;
-
-export function reviewByline(r: MedicalReview): string {
-  return r.kind === "person"
-    ? `${r.name}, ${r.credentials}${r.title ? ` · ${r.title}` : ""}`
-    : r.name;
-}
+// No medical-reviewer byline, by design (Michael, 2026-12-07). New Start MD
+// publishes education only; the clinical/medical responsibility for care sits
+// with the prescribing provider via VirtualClinicOS, who are the responsible
+// party. The site therefore asserts no "medically reviewed by" person and emits
+// no reviewedBy schema. Pages still show "Last updated" dates (content currency),
+// which is separate from a medical-reviewer claim.
 
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container, Section, Eyebrow, Button, Disclaimer } from "@/components/ui";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
-import { ARTICLES, getArticle, MEDICAL_REVIEW, reviewByline, type Block } from "@/lib/articles";
+import { ARTICLES, getArticle, type Block } from "@/lib/articles";
 import { SITE, signupUrl } from "@/lib/site";
 import { MEDICAL_DISCLAIMER } from "@/lib/legal";
 
@@ -102,18 +102,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     dateModified: a.updated,
     author: { "@type": "Organization", name: SITE.name },
     publisher: { "@type": "Organization", name: SITE.name },
-    ...(MEDICAL_REVIEW && {
-      reviewedBy:
-        MEDICAL_REVIEW.kind === "person"
-          ? {
-              "@type": "Person",
-              name: MEDICAL_REVIEW.name,
-              ...(MEDICAL_REVIEW.title ? { jobTitle: MEDICAL_REVIEW.title } : {}),
-              ...(MEDICAL_REVIEW.credentials ? { honorificSuffix: MEDICAL_REVIEW.credentials } : {}),
-            }
-          : { "@type": "Organization", name: MEDICAL_REVIEW.name },
-      lastReviewed: (MEDICAL_REVIEW.kind === "person" && MEDICAL_REVIEW.reviewedOn) || a.updated,
-    }),
+    // No reviewedBy: New Start MD publishes education only; clinical
+    // responsibility sits with the prescribing provider via VirtualClinicOS,
+    // so the site asserts no medical-reviewer byline (Michael, 2026-12-07).
     mainEntityOfPage: `${SITE.url}/learn/${a.slug}`,
     isAccessibleForFree: true,
   };
@@ -136,11 +127,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <p className="mt-4 text-sm text-slate-500">
             {a.readMinutes} min read · Last updated {a.updated}
           </p>
-          {MEDICAL_REVIEW && (
-            <p className="mt-2 text-sm font-medium text-navy-950">
-              Medically reviewed by {reviewByline(MEDICAL_REVIEW)}
-            </p>
-          )}
         </Container>
       </div>
 
