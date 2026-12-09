@@ -109,7 +109,7 @@ export type Blend = {
 // only here as blend components, never as standalone products.
 export const BLENDS: Blend[] = [
   { slug: "repair", name: "Repair", goal: "recovery", components: ["BPC-157", "TB-500"], usedFor: "Combined soft-tissue recovery support." },
-  { slug: "recover", name: "Recover", goal: "recovery", components: ["BPC-157", "KPV", "TB-500"], usedFor: "BPC-157 and TB-500, the peptides in Repair, plus KPV for added inflammation support. The next step up from Repair.", detail: "Recover builds on the Repair blend. It pairs BPC-157 and TB-500 — two of the most-studied soft-tissue recovery peptides, each working through a different pathway — with KPV, a short peptide fragment studied for its role in calming inflammation. People use it as a step up from Repair when they want added inflammation support alongside tissue recovery. Like the other peptide therapies here, it is compounded for you individually, is not an FDA-approved product, and is dispensed only after a licensed provider reviews your history and decides it is appropriate." },
+  { slug: "recover", name: "Recover", goal: "recovery", components: ["BPC-157", "KPV", "TB-500"], usedFor: "BPC-157 and TB-500, the peptides in Repair, plus KPV for added inflammation support. The next step up from Repair." },
   { slug: "klow", name: "Klow", goal: "recovery", components: ["BPC-157", "GHK-Cu", "KPV", "TB-500"], usedFor: "Full tissue-recovery and gut support." },
   { slug: "build", name: "Build", goal: "wellness", components: ["CJC-1295", "Ipamorelin"], usedFor: "Growth-hormone and recovery support." },
   { slug: "sculpt", name: "Sculpt", goal: "wellness", components: ["Tesamorelin", "Ipamorelin"], usedFor: "Growth-hormone and body-composition support." },
