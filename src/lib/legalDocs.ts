@@ -1,9 +1,11 @@
 // Legal pages, in one place so routes, nav links and footer resolve.
-// Privacy Policy and Terms of Service are finalized plain-language copy owned
-// by Michael (counsel); they carry the mobile/SMS consent language required for
-// A2P 10DLC carrier registration. Any doc still marked `draft: true` (e.g.
-// telehealth-consent) is a placeholder whose binding version lives in the
-// patient app; it renders a visible "being finalized" note and is not indexed.
+// Privacy Policy, Terms of Service and the Telehealth Consent summary are
+// finalized plain-language copy owned by Michael (counsel); Privacy/Terms also
+// carry the mobile/SMS consent language required for A2P 10DLC carrier
+// registration. The Telehealth Consent page is a plain-language summary; the
+// BINDING consent is still presented and acknowledged in the patient app before
+// a visit. Any doc still marked `draft: true` renders a visible "being
+// finalized" note and is not indexed.
 
 export type LegalDoc = {
   slug: string;
@@ -65,8 +67,8 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
   "telehealth-consent": {
     slug: "telehealth-consent",
     title: "Telehealth Consent",
-    updated: "Pending",
-    draft: true,
+    updated: "December 9, 2026",
+    draft: false,
     intro:
       "This summary explains what telehealth care through New Start MD involves. The binding consent is presented and acknowledged inside the patient app before any visit.",
     sections: [
