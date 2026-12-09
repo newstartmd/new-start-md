@@ -17,7 +17,9 @@ export const brand = {
   tagline: "You too can have it all — but it all starts with your health.",
   shortTagline: "Your new start begins here.",
   supportEmail: "care@newstartmd.com",
-  // Formed 2026-10-26 as a New Mexico LLC (formation docs on file; Todd/Medvora).
+  // Entity of record is the WYOMING NewStartMD LLC (formed ~2026-11-20;
+  // owned/managed solely by Todd Dyson). The original New Mexico NewStartMD LLC
+  // (formed 2026-10-26) is retired/superseded. Legal name unchanged either way.
   legalEntity: "NewStartMD LLC",
 } as const;
 
