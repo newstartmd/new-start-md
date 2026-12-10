@@ -9,6 +9,8 @@ export async function contactAction(_prev: ContactState, formData: FormData): Pr
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
+  const phone = String(formData.get("phone") ?? "").trim();
+  const smsConsent = String(formData.get("sms_consent") ?? "") === "yes";
 
   if (String(formData.get("company") ?? "").length > 0) {
     return { ok: true, message: "Thanks — we'll be in touch." };
@@ -24,7 +26,14 @@ export async function contactAction(_prev: ContactState, formData: FormData): Pr
   await notify({
     kind: "contact",
     subject: `Contact form — ${name}`,
-    fields: { Name: name, Email: email, Message: message, Partner: attribution?.code },
+    fields: {
+      Name: name,
+      Email: email,
+      Phone: phone || undefined,
+      "SMS consent": phone ? (smsConsent ? "Yes — opted in" : "No") : undefined,
+      Message: message,
+      Partner: attribution?.code,
+    },
   });
 
   return { ok: true, message: "Thanks — we'll get back to you soon." };
