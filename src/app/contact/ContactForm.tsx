@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { contactAction, type ContactState } from "./actions";
 
 const field =
@@ -55,8 +56,8 @@ export default function ContactForm() {
           Reply HELP for help or contact us at (978) 734-4474 or email us at{" "}
           <a href="mailto:hello@newstartmd.com" className="text-royal-600 underline">hello@newstartmd.com</a>. Phone
           numbers aren&apos;t shared with third parties.{" "}
-          <a href="/legal/privacy" className="text-royal-600 underline">Privacy Policy</a> &amp;{" "}
-          <a href="/legal/terms" className="text-royal-600 underline">Terms</a>.
+          <Link href="/legal/privacy" className="text-royal-600 underline">Privacy Policy</Link> &amp;{" "}
+          <Link href="/legal/terms" className="text-royal-600 underline">Terms</Link>.
         </label>
       </div>
       {state?.ok === false ? <p className="text-sm text-gold-700">{state.message}</p> : null}
