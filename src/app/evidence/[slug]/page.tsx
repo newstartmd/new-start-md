@@ -11,6 +11,7 @@ import {
 } from "@/lib/evidence";
 import { getProduct } from "@/lib/products";
 import { getReviewBySlug, reviewSlugs, reviewTitle, type FullReview } from "@/lib/fullReviews";
+import { REVIEWS_LAST_REVIEWED } from "@/lib/reviewsMeta";
 import FullReviewBody from "@/components/FullReviewBody";
 import { MEDICAL_DISCLAIMER } from "@/lib/legal";
 import { JsonLd } from "@/lib/schema";
@@ -239,6 +240,7 @@ export default async function EvidencePage({
                   The complete, plain-English review — what it is, what people use it for, how it
                   works, what the research actually looked at, and who it&apos;s not for.
                 </p>
+                <p className="mt-3 text-xs text-slate-500">Last reviewed {REVIEWS_LAST_REVIEWED}.</p>
                 <FullReviewBody sections={review.sections} />
               </div>
             ) : null}
@@ -362,6 +364,7 @@ function ReviewOnlyPage({ slug, review }: { slug: string; review: FullReview }) 
             An educational overview: what it is, what people use it for, how it works, and who it is
             not for. This is not a grade or a claim of effectiveness.
           </p>
+          <p className="mt-3 text-xs text-slate-500">Last reviewed {REVIEWS_LAST_REVIEWED}.</p>
           <FullReviewBody sections={review.sections} />
 
           <div className="mt-12 border-t border-line-200 pt-6">
