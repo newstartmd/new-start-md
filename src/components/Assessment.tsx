@@ -12,6 +12,8 @@ import {
   type Step,
 } from "@/lib/assessment";
 import { startAction, type StartState } from "@/app/start/actions";
+import { recommendFromAnswers, recommendationSummary } from "@/lib/recommend";
+import { MEDICAL_DISCLAIMER } from "@/lib/legal";
 
 const US_STATES = [
   "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC",
@@ -61,10 +63,11 @@ export default function Assessment() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedFnsKey]);
 
-  const safeStep = Math.min(step, steps.length);
-  const total = steps.length + 1; // +1 for the contact step
-  const onContact = safeStep === steps.length;
-  const progress = Math.round(((safeStep + (onContact ? 1 : 0)) / total) * 100);
+  const safeStep = Math.min(step, steps.length + 1);
+  const total = steps.length + 2; // +1 recommendation screen, +1 contact step
+  const onRecommendation = safeStep === steps.length;
+  const onContact = safeStep === steps.length + 1;
+  const progress = Math.round(((safeStep + 1) / total) * 100);
 
   const note = useMemo(() => {
     const parts: string[] = [];
@@ -82,8 +85,10 @@ export default function Assessment() {
 
     if (fns.includes("diet")) {
       const d: string[] = [];
+      const format = answers["diet-format"] as string;
       const style = answers["diet-style"] as string;
       const avoid = answers["diet-avoid"] as string[] | undefined;
+      if (format) d.push(format);
       if (style) d.push(style);
       if (avoid?.length) d.push(`avoid ${avoid.join(", ")}`);
       if (d.length) parts.push(`Diet: ${d.join("; ")}`);
@@ -104,6 +109,8 @@ export default function Assessment() {
     }
     return parts.join(" · ");
   }, [answers]);
+
+  const rec = useMemo(() => recommendFromAnswers(answers), [answers]);
 
   if (state?.ok) {
     return (
@@ -130,7 +137,7 @@ export default function Assessment() {
     );
   }
 
-  const current = onContact ? undefined : (steps[safeStep] as Step | undefined);
+  const current = onRecommendation || onContact ? undefined : (steps[safeStep] as Step | undefined);
 
   function pickSingle(id: string, value: string) {
     setAnswers((a) => ({ ...a, [id]: value }));
@@ -295,6 +302,64 @@ export default function Assessment() {
             </>
           )}
         </div>
+      ) : onRecommendation ? (
+        /* recommendation — suggest a starting point from the real catalog, plus
+           the support services opted into. Suggestion-framed, never promissory;
+           a provider decides what's appropriate (MEDICAL_DISCLAIMER). */
+        <div className="animate-rise">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-royal-600">Your suggestion</span>
+          <h2 className="mt-3 text-2xl font-semibold text-navy-950 sm:text-3xl">{rec.headline}</h2>
+          {rec.goalTagline ? <p className="mt-2 text-sm text-slate-500">{rec.goalTagline}</p> : null}
+
+          {rec.picks.length ? (
+            <div className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Common starting points to ask your provider about
+              </p>
+              <div className="mt-3 grid gap-3">
+                {rec.picks.map((p) => (
+                  <div key={p.name} className="flex items-start gap-3 rounded-xl border border-line-200 bg-white p-4">
+                    <span className="mt-0.5 rounded-full bg-sky-100 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-royal-600">
+                      {p.kind}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium text-navy-950">{p.name}</span>
+                      <span className="mt-0.5 block text-xs text-slate-500">{p.usedFor}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {rec.services.length ? (
+            <div className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                The support you asked for — we&apos;ll match you with a vetted provider
+              </p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {rec.services.map((s) => (
+                  <div key={s.label} className="rounded-xl border border-line-200 bg-mist-50 p-4">
+                    <p className="text-sm font-semibold text-navy-950">{s.label}</p>
+                    <p className="mt-1 text-xs text-slate-500">{s.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          <p className="mt-6 rounded-lg border border-line-200 bg-white p-4 text-xs leading-relaxed text-slate-500">
+            {MEDICAL_DISCLAIMER}
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setStep((s) => s + 1)}
+            className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-royal-600 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-royal-700 sm:w-auto"
+          >
+            Looks good — continue →
+          </button>
+        </div>
       ) : (
         /* contact step — submits via the existing /start action */
         <form action={action} className="animate-rise space-y-5">
@@ -307,7 +372,7 @@ export default function Assessment() {
           {/* honeypot + hidden assessment payload */}
           <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           <input type="hidden" name="goal" value={(answers.goal as string) ?? ""} />
-          <input type="hidden" name="note" value={note} />
+          <input type="hidden" name="note" value={[note, recommendationSummary(rec)].filter(Boolean).join(" · ")} />
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>

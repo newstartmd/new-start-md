@@ -199,7 +199,22 @@ export const FUNCTIONS_STEP: Step = {
 
 // Per-function follow-up questions, shown ONLY when that function is opted in.
 export const FUNCTION_STEPS: Step[] = [
-  // Diet
+  // Diet — how food gets handled first (this is the "food prep" fork: a visitor
+  // who wants food done for them is matched to a prepared-meal provider at the
+  // recommendation step), then how they like to eat and what to avoid.
+  {
+    id: "diet-format",
+    gatedBy: "diet",
+    kind: "single",
+    eyebrow: "Diet & nutrition",
+    question: "How do you want food handled?",
+    sub: "Cook it yourself, or have it done for you — we'll match the right kind of help.",
+    choices: [
+      { value: "Cook myself", label: "I'll cook from a plan", hint: "Give me the plan and I've got it" },
+      { value: "Meal kits", label: "Meal kits", hint: "Pre-portioned ingredients, I cook" },
+      { value: "Prepared & delivered", label: "Prepared & delivered", hint: "Ready to eat, meal prep done for me" },
+    ],
+  },
   {
     id: "diet-style",
     gatedBy: "diet",
